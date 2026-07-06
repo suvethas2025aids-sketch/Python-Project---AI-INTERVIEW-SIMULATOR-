@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InterviewAI — Ace Your Next Interview</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #05050A;
+    color: #F1F5F9;
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── Animated background ── */
+  .bg-glow {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba(108,99,255,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(255,101,132,0.1) 0%, transparent 60%),
+      radial-gradient(ellipse at 50% 50%, rgba(32,191,107,0.05) 0%, transparent 70%);
+  }
+
+  /* ── Floating particles ── */
+  .particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  .particle {
+    position: absolute; border-radius: 50%;
+    background: rgba(108,99,255,0.4);
+    animation: float linear infinite;
+  }
+  @keyframes float {
+    0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { transform: translateY(-100px) scale(1); opacity: 0; }
+  }
+
+  /* ── Navbar ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(10,10,20,0.8); backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(108,99,255,0.2);
+    padding: 1rem 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand { display: flex; align-items: center; gap: 0.6rem; font-size: 1.2rem; font-weight: 800; color: #fff; }
+  .brand span { font-size: 1.5rem; }
+  .brand em { color: #6366F1; font-style: normal; }
+  .nav-btn {
+    background: linear-gradient(135deg, #6366F1, #4F46E5);
+    color: white; border: none; padding: 0.55rem 1.4rem;
+    border-radius: 25px; font-weight: 700; font-size: 0.9rem;
+    cursor: pointer; text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+  }
+  .nav-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5); }
+
+  /* ── Hero ── */
+  .hero {
+    position: relative; z-index: 1;
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 6rem 2rem 4rem;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(99, 102, 241, 0.15); border: 1px solid rgba(99, 102, 241, 0.4);
+    padding: 6px 18px; border-radius: 30px; font-size: 0.82rem; color: #A5B4FC;
+    margin-bottom: 2rem; animation: fadeDown 0.8s ease;
+  }
+  .hero-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: #6366F1; animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+
+  .hero h1 {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 900; line-height: 1.1;
+    margin-bottom: 1.5rem;
+    font-family: 'Outfit', sans-serif;
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+  .hero h1 .gradient {
+    background: linear-gradient(135deg, #fff, #6366F1, #A5B4FC);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero p {
+    font-size: 1.15rem; color: #94A3B8; max-width: 600px;
+    line-height: 1.7; margin-bottom: 2.5rem;
+    animation: fadeUp 0.8s ease 0.4s both;
+  }
+  .hero-btns {
+    display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    animation: fadeUp 0.8s ease 0.6s both;
+  }
+  .btn-hero-primary {
+    background: linear-gradient(135deg, #6366F1, #4F46E5);
+    color: white; padding: 0.9rem 2.2rem; border-radius: 50px;
+    font-size: 1rem; font-weight: 700; text-decoration: none;
+    box-shadow: 0 8px 30px rgba(99, 102, 241, 0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-hero-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(99, 102, 241, 0.5); }
+  .btn-hero-secondary {
+    background: rgba(255,255,255,0.06); color: #F1F5F9;
+    padding: 0.9rem 2.2rem; border-radius: 50px;
+    font-size: 1rem; font-weight: 700; text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.12);
+    transition: background 0.2s, transform 0.2s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-hero-secondary:hover { background: rgba(255,255,255,0.1); transform: translateY(-3px); }
+
+  /* ── Stats ── */
+  .stats {
+    display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;
+    margin-top: 3rem; animation: fadeUp 0.8s ease 0.8s both;
+  }
+  .stat { text-align: center; }
+  .stat .num { font-size: 2rem; font-weight: 900; color: #6C63FF; }
+  .stat .lbl { font-size: 0.8rem; color: #9090B0; margin-top: 0.2rem; }
+
+  /* ── Features ── */
+  .section { position: relative; z-index: 1; padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+  .section-title { text-align: center; margin-bottom: 3rem; }
+  .section-title h2 { font-size: 2.2rem; font-weight: 800; margin-bottom: 0.8rem; }
+  .section-title p { color: #9090B0; font-size: 1rem; }
+
+  .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .feature-card {
+    background: rgba(26,26,46,0.8); border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 20px; padding: 2rem;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .feature-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--color); border-radius: 20px 20px 0 0;
+  }
+  .feature-card:hover { transform: translateY(-8px); border-color: rgba(108,99,255,0.3); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+  .feature-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .feature-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.6rem; }
+  .feature-card p { color: #9090B0; font-size: 0.9rem; line-height: 1.6; }
+
+  /* ── Topics preview ── */
+  .topics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .topic-chip {
+    background: rgba(26,26,46,0.8); border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px; padding: 1.2rem; text-align: center;
+    transition: transform 0.2s, border-color 0.2s;
+    border-left: 3px solid var(--color);
+  }
+  .topic-chip:hover { transform: translateY(-4px); border-color: var(--color); }
+  .topic-chip .icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+  .topic-chip .name { font-weight: 700; font-size: 0.9rem; }
+  .topic-chip .count { color: #9090B0; font-size: 0.75rem; margin-top: 0.3rem; }
+
+  /* ── How it works ── */
+  .steps { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; }
+  .step { text-align: center; max-width: 220px; }
+  .step-num {
+    width: 50px; height: 50px; border-radius: 50%;
+    background: linear-gradient(135deg, #6C63FF, #A09BFF);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; font-weight: 900; margin: 0 auto 1rem;
+    box-shadow: 0 4px 15px rgba(108,99,255,0.4);
+  }
+  .step h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .step p { color: #9090B0; font-size: 0.85rem; line-height: 1.5; }
+  .step-arrow { font-size: 1.5rem; color: #6C63FF; align-self: center; margin-top: -1rem; }
+
+  /* ── CTA ── */
+  .cta {
+    position: relative; z-index: 1;
+    text-align: center; padding: 5rem 2rem;
+    background: linear-gradient(135deg, rgba(108,99,255,0.1), rgba(255,101,132,0.05));
+    border-top: 1px solid rgba(108,99,255,0.15);
+    border-bottom: 1px solid rgba(108,99,255,0.15);
+  }
+  .cta h2 { font-size: 2.5rem; font-weight: 900; margin-bottom: 1rem; }
+  .cta p { color: #9090B0; font-size: 1rem; margin-bottom: 2rem; }
+
+  /* ── Footer ── */
+  footer {
+    position: relative; z-index: 1;
+    text-align: center; padding: 2rem;
+    color: #9090B0; font-size: 0.85rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+
+  /* ── Animations ── */
+  @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media(max-width: 768px) {
+    .features-grid, .topics-grid { grid-template-columns: repeat(2, 1fr); }
+    .steps { flex-direction: column; align-items: center; }
+    .step-arrow { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<!-- Particles -->
+<div class="particles" id="particles"></div>
+
+<!-- Navbar -->
+<nav>
+  <div class="brand"><span>🤖</span> Interview<em>AI</em></div>
+  <a href="/home" class="nav-btn">🚀 Start Practicing</a>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-badge">
+    <span class="dot"></span>
+    AI-Powered Interview Practice — Free & Offline
+  </div>
+  <h1>Ace Your Next<br><span class="gradient">Tech Interview</span></h1>
+  <p>Practice with AI-generated questions across 12+ topics. Get instant feedback and accurate scoring powered by Gemini AI.</p>
+  <div class="hero-btns">
+    <a href="/categories" class="btn-hero-primary">🚀 Start Practicing Now</a>
+    <a href="#how-it-works" class="btn-hero-secondary">📖 How It Works</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="num">12+</div><div class="lbl">Topics</div></div>
+    <div class="stat"><div class="num">60+</div><div class="lbl">Subtopics</div></div>
+    <div class="stat"><div class="num">∞</div><div class="lbl">Unique Questions</div></div>
+    <div class="stat"><div class="num">AI</div><div class="lbl">Powered Scoring</div></div>
+  </div>
+</section>
+
+<!-- Features -->
+<div class="section reveal">
+  <div class="section-title">
+    <h2>Why InterviewAI?</h2>
+    <p>Everything you need to crack your next technical interview</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card" style="--color:#6C63FF">
+      <div class="feature-icon">🤖</div>
+      <h3>AI-Generated Questions</h3>
+      <p>Every session generates fresh, unique questions using Ollama AI — no repetition, ever.</p>
+    </div>
+    <div class="feature-card" style="--color:#20BF6B">
+      <div class="feature-icon">🎯</div>
+      <h3>Accurate Scoring</h3>
+      <p>Gemini AI evaluates your answers strictly based on correctness and relevance — not just word count.</p>
+    </div>
+    <div class="feature-card" style="--color:#FF6584">
+      <div class="feature-icon">💬</div>
+      <h3>Real Feedback</h3>
+      <p>Get specific, actionable feedback on every answer — know exactly what you got right or wrong.</p>
+    </div>
+    <div class="feature-card" style="--color:#F7B731">
+      <div class="feature-icon">📊</div>
+      <h3>Detailed Results</h3>
+      <p>See your score, grade, and per-question breakdown after every interview session.</p>
+    </div>
+    <div class="feature-card" style="--color:#2BCBBA">
+      <div class="feature-icon">🔒</div>
+      <h3>No Repeat Questions</h3>
+      <p>Questions are tracked across sessions — you'll never see the same question twice.</p>
+    </div>
+    <div class="feature-card" style="--color:#A55EEA">
+      <div class="feature-icon">⚡</div>
+      <h3>12+ Topics Covered</h3>
+      <p>From Python to System Design, Data Structures to DevOps — all major interview topics covered.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Topics -->
+<div class="section reveal">
+  <div class="section-title">
+    <h2>Topics Covered</h2>
+    <p>Pick any topic and start practicing instantly</p>
+  </div>
+  <div class="topics-grid">
+    <div class="topic-chip" style="--color:#6C63FF"><div class="icon">🐍</div><div class="name">Python</div><div class="count">14 subtopics</div></div>
+    <div class="topic-chip" style="--color:#FF6B35"><div class="icon">☕</div><div class="name">Java</div><div class="count">8 subtopics</div></div>
+    <div class="topic-chip" style="--color:#43B89C"><div class="icon">⚙️</div><div class="name">C++</div><div class="count">7 subtopics</div></div>
+    <div class="topic-chip" style="--color:#F7B731"><div class="icon">🔵</div><div class="name">C</div><div class="count">6 subtopics</div></div>
+    <div class="topic-chip" style="--color:#A55EEA"><div class="icon">📊</div><div class="name">Data Structures</div><div class="count">10 subtopics</div></div>
+    <div class="topic-chip" style="--color:#20BF6B"><div class="icon">🧮</div><div class="name">Algorithms</div><div class="count">9 subtopics</div></div>
+    <div class="topic-chip" style="--color:#EB3B5A"><div class="icon">🗄️</div><div class="name">Database</div><div class="count">8 subtopics</div></div>
+    <div class="topic-chip" style="--color:#778CA3"><div class="icon">💻</div><div class="name">Operating Systems</div><div class="count">7 subtopics</div></div>
+    <div class="topic-chip" style="--color:#2BCBBA"><div class="icon">🌐</div><div class="name">Computer Networks</div><div class="count">8 subtopics</div></div>
+    <div class="topic-chip" style="--color:#FF6584"><div class="icon">🏗️</div><div class="name">System Design</div><div class="count">8 subtopics</div></div>
+    <div class="topic-chip" style="--color:#F9CA24"><div class="icon">🌍</div><div class="name">Web Development</div><div class="count">8 subtopics</div></div>
+    <div class="topic-chip" style="--color:#6C5CE7"><div class="icon">🔧</div><div class="name">DevOps</div><div class="count">7 subtopics</div></div>
+  </div>
+</div>
+
+<!-- How it works -->
+<div class="section reveal" id="how-it-works">
+  <div class="section-title">
+    <h2>How It Works</h2>
+    <p>Start practicing in 3 simple steps</p>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>Pick a Topic</h3>
+      <p>Choose from 12+ subjects and 60+ subtopics that match your interview needs.</p>
+    </div>
+    <div class="step-arrow">→</div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>Answer Questions</h3>
+      <p>AI generates 10 unique questions. Type your answers at your own pace.</p>
+    </div>
+    <div class="step-arrow">→</div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>Get Scored</h3>
+      <p>Gemini AI evaluates each answer and gives you a score with detailed feedback.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta reveal">
+  <h2>Ready to <span style="color:#6C63FF">Ace</span> Your Interview?</h2>
+  <p>Start practicing now — completely free, no signup required.</p>
+  <a href="/categories" class="btn-hero-primary" style="display:inline-flex;">🚀 Start Practicing Now</a>
+</div>
+
+<!-- Footer -->
+<footer>
+  <p>🤖 InterviewAI — Powered by Ollama & Gemini AI &nbsp;|&nbsp; Built with Flask</p>
+</footer>
+
+<script>
+  // Particles
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 20; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 4 + 2;
+    p.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random() * 100}%;
+      animation-duration:${Math.random() * 15 + 10}s;
+      animation-delay:${Math.random() * 10}s;
+      opacity:${Math.random() * 0.5 + 0.2};
+      background: ${['rgba(108,99,255,0.5)','rgba(255,101,132,0.4)','rgba(32,191,107,0.4)'][Math.floor(Math.random()*3)]};
+    `;
+    container.appendChild(p);
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

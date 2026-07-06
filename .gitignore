@@ -1,0 +1,4 @@
+.env
+groq.env
+__pycache__/
+*.pyc

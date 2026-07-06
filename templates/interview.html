@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container page-enter">
+  <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom: 3rem;">
+    <div style="display:flex; align-items:center; gap: 1.5rem;">
+      <a href="/subtopics/{{ subject }}" class="btn btn-secondary" style="padding: 0.6rem 1.2rem; border-radius: 12px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </a>
+      <div>
+        <h2 style="font-size: 1.8rem; font-weight: 900; color: white; display: flex; align-items: center; gap: 0.8rem;">
+          <span style="background: {{ color }}20; padding: 8px; border-radius: 12px;">{{ icon }}</span>
+          {{ subject }}
+        </h2>
+        <div style="color: var(--text-muted); font-size: 0.9rem; font-weight: 600; margin-top: 0.2rem;">{{ subtopic }} Focus Session</div>
+      </div>
+    </div>
+    <div class="navbar-tag" style="background: rgba(16, 185, 129, 0.1); color: #10B981; border-color: rgba(16, 185, 129, 0.2);">
+      • Live Analysis
+    </div>
+  </div>
+
+  <!-- Progress Bar -->
+  <div style="margin-bottom: 4rem;">
+    <div style="display:flex; justify-content:space-between; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em;">
+      <span>Progress: Question {{ q_index + 1 }} of {{ total }}</span>
+      <span style="color: var(--primary);">{{ ((q_index / total) * 100)|int }}% Done</span>
+    </div>
+    <div class="progress-bar-bg" style="height: 12px; background: rgba(255,255,255,0.03);">
+      <div class="progress-bar-fill" style="width:{{ (q_index / total * 100)|int }}%; background: linear-gradient(90deg, {{ color }}, var(--primary), #A855F7);"></div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="grid-template-columns: 2.2fr 1fr; gap: 3rem;">
+    <!-- Left: Question Area -->
+    <div style="display: flex; flex-direction: column; gap: 2.5rem;">
+      <div style="position: relative;">
+        <div style="position: absolute; top: -15px; left: 30px; background: {{ color }}; color: white; padding: 4px 16px; border-radius: 100px; font-size: 0.75rem; font-weight: 900; letter-spacing: 0.1em; z-index: 10; box-shadow: 0 8px 20px -5px {{ color }}; text-transform: uppercase;">
+          Current Challenge
+        </div>
+        
+        <div class="card" style="padding: 3rem; border-left: 6px solid {{ color }}; overflow: hidden;">
+          <div style="display: flex; gap: 1.8rem; align-items: flex-start;">
+            <div style="width: 60px; height: 60px; background: {{ color }}15; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 2rem; border: 1px solid {{ color }}30;">
+              🤖
+            </div>
+            <div style="flex: 1;">
+              <h3 style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-muted); margin-bottom: 1rem; font-weight: 800;">Interviewer Prompt</h3>
+              <p style="font-size: 1.4rem; line-height: 1.5; font-weight: 600; color: white; letter-spacing: -0.01em;">{{ ai_question }}</p>
+            </div>
+          </div>
+          <!-- Abstract Background Decor -->
+          <div style="position: absolute; top: -50px; right: -50px; width: 150px; height: 150px; background: {{ color }}; opacity: 0.03; filter: blur(40px); border-radius: 50%;"></div>
+        </div>
+      </div>
+
+      <form method="POST" action="/interview" id="answerForm">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.2rem;">
+          <label style="font-weight: 800; font-family: 'Outfit', sans-serif; font-size: 1.2rem; color: var(--text-main); display: flex; align-items: center; gap: 0.6rem;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            Your Response
+          </label>
+          <div style="background: rgba(255,255,255,0.05); padding: 4px 12px; border-radius: 100px; color: var(--text-muted); font-size: 0.8rem; font-weight: 700;" id="wc">0 Words</div>
+        </div>
+        
+        <textarea name="answer" rows="10" placeholder="Articulate your thoughts here. Be specific and provide examples if possible..." style="width: 100%; margin-bottom: 2rem; padding: 1.5rem; border-radius: 20px; font-size: 1.1rem; background: rgba(255,255,255,0.02); color: white; border: 1px solid var(--glass-border); outline: none; transition: border-color 0.3s; resize: vertical;"></textarea>
+
+        <div style="display:grid; grid-template-columns: 1fr 1.8fr; gap: 1.5rem;">
+          <button type="submit" name="action" value="skip" class="btn btn-secondary" id="skipBtn" style="justify-content: center; font-size: 1rem; border-radius: 16px;">
+            ⏭ Skip This One
+          </button>
+          <button type="submit" name="action" value="submit" class="btn btn-primary" id="submitBtn" style="justify-content: center; font-size: 1rem; border-radius: 16px;">
+            Submit For Evaluation ✅
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Right: Context & Timer -->
+    <div style="display: flex; flex-direction: column; gap: 2rem;">
+      <div class="card" style="position: sticky; top: 1.5rem; padding: 2rem;">
+        <!-- Timer -->
+        <div style="padding: 2rem; background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, transparent 100%); border-radius: 24px; border: 1px solid var(--glass-border); margin-bottom: 2.5rem; text-align: center;" id="timerBox">
+          <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 800; letter-spacing: 0.15em; margin-bottom: 0.8rem;">Time Remaining</div>
+          <div id="timerDisplay" style="font-size: 3.5rem; font-weight: 900; color: var(--primary); font-family: 'Outfit', sans-serif; margin-bottom: 1.2rem; font-variant-numeric: tabular-nums;">02:00</div>
+          <div style="height: 8px; background: rgba(255,255,255,0.05); border-radius: 100px; overflow: hidden;">
+            <div id="timerFill" style="height: 100%; background: var(--primary); border-radius: 100px; width: 100%; transition: width 1s linear, background 0.4s;"></div>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.5rem;">
+          <div style="width: 8px; height: 8px; background: #10B981; border-radius: 50%; box-shadow: 0 0 10px #10B981;"></div>
+          <h3 style="font-size: 1rem; font-weight: 800; color: white;">Live Session Status</h3>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-bottom: 2.5rem;">
+          <div class="metric" style="padding: 1.2rem; border-radius: 18px;">
+            <div class="val" style="font-size: 2rem;">{{ q_index }}</div>
+            <div class="lbl" style="font-size: 0.7rem;">Solved</div>
+          </div>
+          <div class="metric" style="padding: 1.2rem; border-radius: 18px;">
+            <div class="val" style="font-size: 2rem; color: var(--text-muted);">{{ total - q_index }}</div>
+            <div class="lbl" style="font-size: 0.7rem;">Next</div>
+          </div>
+        </div>
+
+        <div style="background: rgba(255,255,255,0.02); padding: 1.5rem; border-radius: 20px; border: 1px solid var(--glass-border); text-align: left;">
+           <div style="display:flex; flex-direction:column; gap: 1.2rem;">
+              <div>
+                <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; font-weight: 800; margin-bottom: 0.4rem; letter-spacing: 0.05em;">AI Intelligence</div>
+                <div style="font-weight: 700; font-size: 1rem; color: white;">Gemini 1.5 & Llama 3.1</div>
+              </div>
+              <div style="height: 1px; background: var(--glass-border);"></div>
+              <div>
+                <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; font-weight: 800; margin-bottom: 0.4rem; letter-spacing: 0.05em;">Evaluation Type</div>
+                <div style="font-weight: 700; font-size: 1rem; color: white;">Semantic Scoring</div>
+              </div>
+           </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Word counter
+  const ta = document.querySelector("textarea");
+  const wc = document.getElementById("wc");
+  ta.addEventListener("input", () => {
+    const words = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0;
+    wc.textContent = words + " Words";
+  });
+
+  // Prevent double submit
+  const form = document.getElementById("answerForm");
+  const submitBtn = document.getElementById("submitBtn");
+  const skipBtn = document.getElementById("skipBtn");
+  let submitted = false;
+
+  form.addEventListener("submit", function(e) {
+    if (submitted) { e.preventDefault(); return; }
+    submitted = true;
+    submitBtn.disabled = true;
+    skipBtn.disabled = true;
+    submitBtn.innerHTML = `
+      <svg class="animate-spin" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="margin-right: 10px;">
+        <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+      </svg>
+      Evaluating Your Response...
+    `;
+  });
+
+  // Timer — 2 minutes per question
+  const TOTAL = 120;
+  let remaining = TOTAL;
+  const display  = document.getElementById("timerDisplay");
+  const fill     = document.getElementById("timerFill");
+  const timerBox = document.getElementById("timerBox");
+
+  function updateTimer() {
+    const mins = String(Math.floor(remaining / 60)).padStart(2, "0");
+    const secs = String(remaining % 60).padStart(2, "0");
+    display.textContent = mins + ":" + secs;
+    fill.style.width = (remaining / TOTAL * 100) + "%";
+
+    if (remaining <= 30) {
+      display.style.color = "#F59E0B";
+      fill.style.background = "#F59E0B";
+      timerBox.style.borderColor = "rgba(245,158,11,0.4)";
+    }
+    if (remaining <= 10) {
+      display.style.color = "#EF4444";
+      fill.style.background = "#EF4444";
+      timerBox.style.borderColor = "rgba(239,68,68,0.4)";
+      display.style.animation = "pulse 1s infinite";
+    }
+    if (remaining <= 0) {
+      display.textContent = "00:00";
+      if (!submitted) submitBtn.click();
+      return;
+    }
+    remaining--;
+    setTimeout(updateTimer, 1000);
+  }
+
+  updateTimer();
+</script>
+
+<style>
+  @keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.8; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .animate-spin {
+    animation: spin 1s linear infinite;
+  }
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+</style>
+{% endblock %}

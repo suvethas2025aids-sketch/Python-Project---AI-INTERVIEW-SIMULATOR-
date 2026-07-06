@@ -1,0 +1,5 @@
+flask
+google-genai
+ollama
+PyPDF2
+requests

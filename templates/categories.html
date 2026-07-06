@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+  <div style="text-align:center; margin:2.5rem 0 3rem;">
+    <h2 style="font-size:2rem; font-weight:800;">What do you want to practice?</h2>
+    <p style="color:#9090B0; margin-top:0.5rem;">Select a category to begin your AI-powered interview session</p>
+  </div>
+
+  <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; max-width:900px; margin:0 auto 3rem;">
+
+    <a href="/home" style="text-decoration:none;">
+      <div style="background:rgba(26,26,46,0.9); border-radius:20px; padding:2.5rem 1.5rem;
+                  text-align:center; border:1px solid rgba(108,99,255,0.2); border-top:4px solid #6C63FF;
+                  transition:transform 0.2s, box-shadow 0.2s;"
+           onmouseover="this.style.transform='translateY(-8px)';this.style.boxShadow='0 20px 40px rgba(108,99,255,0.2)'"
+           onmouseout="this.style.transform='';this.style.boxShadow=''">
+        <div style="font-size:3rem; margin-bottom:1rem;">💻</div>
+        <h3 style="font-size:1.3rem; font-weight:800; margin-bottom:0.8rem;">Technical</h3>
+        <p style="color:#9090B0; font-size:0.88rem; line-height:1.6; margin-bottom:1.5rem;">Subject-based questions on Python, Java, DSA, System Design and more.</p>
+        <div style="background:linear-gradient(135deg,#6C63FF,#A09BFF); color:white; padding:0.6rem 1.5rem; border-radius:25px; font-weight:700; font-size:0.9rem; display:inline-block;">Start Technical →</div>
+      </div>
+    </a>
+
+    <a href="/logical" style="text-decoration:none;">
+      <div style="background:rgba(26,26,46,0.9); border-radius:20px; padding:2.5rem 1.5rem;
+                  text-align:center; border:1px solid rgba(32,191,107,0.2); border-top:4px solid #20BF6B;
+                  transition:transform 0.2s, box-shadow 0.2s;"
+           onmouseover="this.style.transform='translateY(-8px)';this.style.boxShadow='0 20px 40px rgba(32,191,107,0.2)'"
+           onmouseout="this.style.transform='';this.style.boxShadow=''">
+        <div style="font-size:3rem; margin-bottom:1rem;">🧠</div>
+        <h3 style="font-size:1.3rem; font-weight:800; margin-bottom:0.8rem;">Logical</h3>
+        <p style="color:#9090B0; font-size:0.88rem; line-height:1.6; margin-bottom:1.5rem;">Logical reasoning, aptitude and problem-solving questions.</p>
+        <div style="background:linear-gradient(135deg,#20BF6B,#26D97A); color:white; padding:0.6rem 1.5rem; border-radius:25px; font-weight:700; font-size:0.9rem; display:inline-block;">Start Logical →</div>
+      </div>
+    </a>
+
+    <a href="/behavioural" style="text-decoration:none;">
+      <div style="background:rgba(26,26,46,0.9); border-radius:20px; padding:2.5rem 1.5rem;
+                  text-align:center; border:1px solid rgba(255,101,132,0.2); border-top:4px solid #FF6584;
+                  transition:transform 0.2s, box-shadow 0.2s;"
+           onmouseover="this.style.transform='translateY(-8px)';this.style.boxShadow='0 20px 40px rgba(255,101,132,0.2)'"
+           onmouseout="this.style.transform='';this.style.boxShadow=''">
+        <div style="font-size:3rem; margin-bottom:1rem;">🤝</div>
+        <h3 style="font-size:1.3rem; font-weight:800; margin-bottom:0.8rem;">Behavioural</h3>
+        <p style="color:#9090B0; font-size:0.88rem; line-height:1.6; margin-bottom:1.5rem;">HR and behavioural questions on teamwork, leadership and goals.</p>
+        <div style="background:linear-gradient(135deg,#FF6584,#FF8FA3); color:white; padding:0.6rem 1.5rem; border-radius:25px; font-weight:700; font-size:0.9rem; display:inline-block;">Start Behavioural →</div>
+      </div>
+    </a>
+
+  </div>
+</div>
+{% endblock %}

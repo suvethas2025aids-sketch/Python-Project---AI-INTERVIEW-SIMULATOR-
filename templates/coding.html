@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+  <div style="display:flex; align-items:center; gap:1rem; margin-bottom:1rem;">
+    <a href="/subtopics/{{ subject }}" class="btn btn-secondary">← Back</a>
+    <div>
+      <h2 style="font-size:1.4rem;">{{ icon }} {{ subject }} › {{ subtopic }} — Coding Practice</h2>
+      <p style="color:#9090B0; font-size:0.82rem;">Problem {{ q_index + 1 }} of {{ total }}</p>
+    </div>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress-bar-bg">
+    <div class="progress-bar-fill" style="width:{{ (q_index / total * 100)|int }}%; background:{{ color }};"></div>
+  </div>
+
+  <div class="grid-2">
+    <!-- Left: Problem + Editor -->
+    <div>
+      <span class="badge" style="background:#20BF6B; margin-bottom:1rem; display:inline-block;">
+        💻 Problem {{ q_index + 1 }}/{{ total }}
+      </span>
+
+      <!-- Problem Statement -->
+      <div class="chat-ai" style="border-left-color:#20BF6B; white-space:pre-wrap; font-size:0.92rem;">
+        <strong>🤖 Problem:</strong><br><br>{{ problem }}
+      </div>
+
+      <!-- Code Editor -->
+      <form method="POST" action="/coding/{{ subject }}/{{ subtopic }}" id="codeForm">
+        <label style="font-weight:600; margin-bottom:0.5rem; display:block; margin-top:1rem;">✍️ Your Code:</label>
+        <textarea name="code" id="codeEditor" rows="14"
+          style="font-family:'Courier New',monospace; font-size:0.9rem; background:#0D0D1A;
+                 border:1px solid #2A2A45; border-radius:10px; padding:1rem; width:100%;
+                 color:#E8E8F0; resize:vertical; outline:none;"
+          placeholder="# Write your Python code here...
+def solution():
+    pass"></textarea>
+
+        <!-- Output Box -->
+        <div id="outputBox" style="display:none; margin-top:1rem; background:#0D0D1A;
+             border:1px solid #2A2A45; border-radius:10px; padding:1rem;">
+          <div style="color:#9090B0; font-size:0.78rem; margin-bottom:0.5rem;">▶ Output:</div>
+          <pre id="outputText" style="color:#20BF6B; font-family:'Courier New',monospace;
+               font-size:0.85rem; white-space:pre-wrap; margin:0;"></pre>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.8rem; margin-top:1rem;">
+          <button type="button" onclick="runCode()" class="btn btn-full"
+            style="background:rgba(32,191,107,0.15); color:#20BF6B; border:1px solid rgba(32,191,107,0.3);">
+            ▶ Run Code
+          </button>
+          <button type="submit" name="action" value="skip" class="btn btn-secondary">⏭ Skip</button>
+          <button type="submit" name="action" value="submit" class="btn btn-success">✅ Submit</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Right: Stats -->
+    <div>
+      <div class="card" style="position:sticky; top:1rem;">
+        <h3 style="margin-bottom:1rem; color:#9090B0;">📊 Progress</h3>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.8rem; margin-bottom:1rem;">
+          <div class="metric">
+            <div class="val" style="color:{{ color }}">{{ q_index }}</div>
+            <div class="lbl">Solved</div>
+          </div>
+          <div class="metric">
+            <div class="val" style="color:{{ color }}">{{ total - q_index }}</div>
+            <div class="lbl">Remaining</div>
+          </div>
+        </div>
+        <hr style="border-color:#2A2A45; margin-bottom:1rem;">
+        <p style="font-size:0.85rem; color:#9090B0;"><strong style="color:#E8E8F0;">Subject:</strong> {{ subject }}</p>
+        <p style="font-size:0.85rem; color:#9090B0; margin-top:0.4rem;"><strong style="color:#E8E8F0;">Topic:</strong> {{ subtopic }}</p>
+        <div style="margin-top:1rem; padding:0.8rem; background:rgba(32,191,107,0.1);
+             border-radius:8px; border:1px solid rgba(32,191,107,0.2);">
+          <p style="font-size:0.8rem; color:#20BF6B;">💡 Tip: Test your code before submitting!</p>
+        </div>
+        <div style="margin-top:0.8rem; padding:0.8rem; background:rgba(108,99,255,0.1);
+             border-radius:8px; border:1px solid rgba(108,99,255,0.2);">
+          <p style="font-size:0.8rem; color:#A09BFF;">🤖 Gemini AI will evaluate your code and give detailed feedback.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function runCode() {
+  const code = document.getElementById("codeEditor").value;
+  const outputBox = document.getElementById("outputBox");
+  const outputText = document.getElementById("outputText");
+
+  outputBox.style.display = "block";
+  outputText.style.color = "#9090B0";
+  outputText.textContent = "Running...";
+
+  fetch("/run_code", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({code: code})
+  })
+  .then(r => r.json())
+  .then(d => {
+    if (d.error) {
+      outputText.style.color = "#FF6584";
+      outputText.textContent = "Error:\n" + d.error;
+    } else {
+      outputText.style.color = "#20BF6B";
+      outputText.textContent = d.output || "(No output)";
+    }
+  })
+  .catch(() => {
+    outputText.style.color = "#FF6584";
+    outputText.textContent = "Failed to run code.";
+  });
+}
+</script>
+{% endblock %}

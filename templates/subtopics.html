@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container page-enter">
+  <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom: 3.5rem;">
+    <div style="display:flex; align-items:center; gap:1.5rem;">
+      <a href="/home" class="btn btn-secondary" style="padding: 0.6rem 1.2rem; border-radius: 12px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </a>
+      <div>
+        <h2 style="font-size: 2.2rem; font-weight: 950; color: white; display: flex; align-items: center; gap: 0.8rem;">
+          <span style="background: {{ topic.color }}20; padding: 10px; border-radius: 15px;">{{ topic.icon }}</span>
+          {{ subject }}
+        </h2>
+        <p style="color: var(--text-muted); font-size: 1rem; margin-top: 0.4rem; font-weight: 500;">Select a specialized module to begin your technical assessment.</p>
+      </div>
+    </div>
+    <div class="navbar-tag" style="background: {{ topic.color }}15; color: {{ topic.color }}; border-color: {{ topic.color }}30;">
+      {{ topic.subtopics|length }} Modules Available
+    </div>
+  </div>
+
+  <!-- Featured / Mixed Mode -->
+  <div class="card" style="margin-bottom: 4rem; padding: 3rem; background: linear-gradient(135deg, {{ topic.color }}10 0%, transparent 100%); border: 2px solid {{ topic.color }}20; overflow: hidden; position: relative;">
+    <div style="position: absolute; top: -20px; right: -20px; width: 200px; height: 200px; background: {{ topic.color }}; opacity: 0.05; filter: blur(60px); border-radius: 50%;"></div>
+    
+    <div style="display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 1;">
+        <div style="max-width: 60%; text-align: left;">
+            <div style="display: inline-block; background: {{ topic.color }}; color: white; padding: 4px 14px; border-radius: 100px; font-size: 0.7rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem;">Comprehensive Mode</div>
+            <h3 style="font-size: 2rem; font-weight: 900; margin-bottom: 1rem; color: white;">Full-Spectrum {{ subject }} Evaluation</h3>
+            <p style="color: var(--text-muted); font-size: 1.1rem; line-height: 1.6; margin-bottom: 2rem;">
+                Challenge yourself with a diverse set of questions across all modules. This mode simulates a real-world interview environment by mixing concepts dynamically.
+            </p>
+            <a href="/start/{{ subject }}/All Topics" class="btn btn-primary" style="padding: 1rem 2.5rem; font-size: 1.1rem; background: {{ topic.color }}; box-shadow: 0 10px 25px -5px {{ topic.color }}50;">
+                Start Full Interview →
+            </a>
+        </div>
+        <div style="font-size: 8rem; opacity: 0.1; transform: rotate(15deg); filter: drop-shadow(0 0 20px {{ topic.color }});">
+            {{ topic.icon }}
+        </div>
+    </div>
+  </div>
+
+  <div style="margin-bottom: 2.5rem; display: flex; align-items: center; gap: 1rem;">
+    <h3 style="font-size: 1.4rem; font-weight: 800; color: white;">Specialized Modules</h3>
+    <div style="height: 1px; flex: 1; background: var(--glass-border);"></div>
+  </div>
+
+  <div class="grid-4" style="margin-bottom: 5rem;">
+    {% for sub in topic.subtopics %}
+    <a href="/start/{{ subject }}/{{ sub }}" class="card" style="padding: 1.8rem; border-left: 4px solid {{ topic.color }}; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; transition: 0.3s; background: rgba(255,255,255,0.01);">
+      <div>
+        <h4 style="font-weight: 800; font-size: 1.1rem; color: white; margin-bottom: 0.6rem;">{{ sub }}</h4>
+        <div style="color: var(--text-muted); font-size: 0.8rem; display: flex; align-items: center; gap: 0.5rem; font-weight: 600;">
+          <span style="width: 6px; height: 6px; border-radius: 50%; background: #10B981; display: inline-block; box-shadow: 0 0 8px #10B981;"></span>
+          Adaptive AI Questions
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">
+        <span>Select Module</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

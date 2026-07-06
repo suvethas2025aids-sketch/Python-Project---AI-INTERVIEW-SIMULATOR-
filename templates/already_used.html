@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="empty">
+  <h1>This subtopic has already been used</h1>
+  <p>You've already completed <strong>{{ topic }} — {{ subtopic }}</strong> in this session. Pick a different subtopic so you don't repeat the same questions.</p>
+  <div style="margin-top:24px;">
+    <a href="{{ url_for('topic_view', topic=topic) }}" class="btn">Pick another subtopic</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="min-height: 80vh; display: flex; align-items: center; justify-content: center; padding: 2rem;">
+    <div class="card" style="width: 100%; max-width: 450px; padding: 3rem; animation: fadeInUp 0.8s ease-out;">
+        <div style="text-align: center; margin-bottom: 2.5rem;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">🔐</div>
+            <h2 style="font-size: 2rem; font-weight: 900; color: white;">Welcome Back</h2>
+            <p style="color: var(--text-muted); font-weight: 500;">Login to continue your preparation</p>
+        </div>
+
+        {% if error %}
+        <div style="background: rgba(244, 63, 94, 0.1); border: 1px solid rgba(244, 63, 94, 0.2); color: #F43F5E; padding: 1rem; border-radius: 12px; margin-bottom: 1.5rem; font-size: 0.9rem; font-weight: 600; text-align: center;">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="POST" action="/login" style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <div>
+                <label style="display: block; font-size: 0.85rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.6rem;">Username</label>
+                <input type="text" name="username" placeholder="Enter your username" required autofocus 
+                       style="width: 100%; background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 14px; padding: 1rem; color: white; outline: none; transition: 0.3s; font-size: 1rem;">
+            </div>
+            
+            <div>
+                <label style="display: block; font-size: 0.85rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.6rem;">Password</label>
+                <input type="password" name="password" placeholder="••••" required 
+                       style="width: 100%; background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 14px; padding: 1rem; color: white; outline: none; transition: 0.3s; font-size: 1rem;">
+                <div style="font-size: 0.75rem; color: var(--primary); font-weight: 700; margin-top: 0.6rem; display: flex; align-items: center; gap: 0.4rem;">
+                    <span>💡</span> Password is the first 4 letters of your username
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="justify-content: center; padding: 1rem; margin-top: 1rem; font-size: 1.1rem;">
+                Login to Dashboard →
+            </button>
+        </form>
+
+        <div style="text-align: center; margin-top: 2rem; color: var(--text-muted); font-size: 0.9rem; font-weight: 500;">
+            Don't have an account? <a href="/register" style="color: var(--primary); font-weight: 700;">Create one for free</a>
+        </div>
+    </div>
+</div>
+
+<style>
+    input:focus { border-color: var(--primary) !important; background: rgba(255,255,255,0.05) !important; box-shadow: 0 0 20px rgba(129, 140, 248, 0.1); }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+{% endblock %}

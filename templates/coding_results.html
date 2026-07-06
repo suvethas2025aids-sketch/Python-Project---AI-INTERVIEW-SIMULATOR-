@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+  <div style="text-align:center; margin:2rem 0;">
+    <div style="font-size:3rem;">💻</div>
+    <h2 style="font-size:2rem; font-weight:800; margin:0.5rem 0;">Coding Session Complete!</h2>
+    <p style="color:#9090B0;">{{ subject }} › {{ subtopic }}</p>
+  </div>
+
+  <!-- Score Cards -->
+  <div class="grid-3" style="margin-bottom:2rem;">
+    <div class="metric">
+      <div class="val" style="color:{{ grade_color }}">{{ pct }}%</div>
+      <div class="lbl">Overall Score</div>
+    </div>
+    <div class="metric">
+      <div class="val" style="color:#20BF6B">{{ answered }}/{{ total }}</div>
+      <div class="lbl">Problems Solved</div>
+    </div>
+    <div class="metric">
+      <div class="val" style="color:{{ grade_color }}">{{ score }}/{{ max_score }}</div>
+      <div class="lbl">Total Points</div>
+    </div>
+  </div>
+
+  <!-- Grade -->
+  <div style="text-align:center; margin-bottom:2rem;">
+    <span style="font-size:1.5rem; font-weight:800; color:{{ grade_color }}">{{ grade }}</span>
+    <p style="color:#9090B0; margin-top:0.5rem;">{{ summary }}</p>
+  </div>
+
+  <!-- Problem Review -->
+  <h3 style="margin-bottom:1rem;">📋 Problem Review</h3>
+  {% for a in answers %}
+  <details style="margin-bottom:1rem;">
+    <summary>
+      Problem {{ loop.index }} —
+      <span style="color:{% if a.score >= 7 %}#20BF6B{% elif a.score >= 4 %}#F7B731{% else %}#FF6584{% endif %}">
+        {{ a.score }}/10
+      </span>
+    </summary>
+    <div class="detail-body">
+      <p style="color:#9090B0; font-size:0.85rem; margin-bottom:0.8rem;"><strong style="color:#E8E8F0;">Problem:</strong> {{ a.problem }}</p>
+      <div style="background:#0D0D1A; border-radius:8px; padding:1rem; margin-bottom:0.8rem;">
+        <div style="color:#9090B0; font-size:0.75rem; margin-bottom:0.5rem;">Your Code:</div>
+        <pre style="margin:0; color:#E8E8F0; font-family:'Courier New',monospace; font-size:0.85rem; white-space:pre-wrap;">{{ a.code }}</pre>
+      </div>
+      <div class="feedback-box">💬 {{ a.feedback }}</div>
+    </div>
+  </details>
+  {% endfor %}
+
+  <!-- Actions -->
+  <div style="display:flex; gap:1rem; justify-content:center; margin-top:2rem;">
+    <a href="/coding/{{ subject }}/{{ subtopic }}" class="btn btn-success">🔄 Try Again</a>
+    <a href="/subtopics/{{ subject }}" class="btn btn-secondary">← Back to Topics</a>
+    <a href="/home" class="btn btn-secondary">🏠 Home</a>
+  </div>
+</div>
+{% endblock %}

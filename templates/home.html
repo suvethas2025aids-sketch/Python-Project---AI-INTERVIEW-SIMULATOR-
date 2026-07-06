@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+  <div style="text-align:center; margin: 3rem 0 4rem; animation: fadeInDown 0.8s ease-out;">
+    <div class="navbar-tag" style="display:inline-flex; margin-bottom: 1.5rem; letter-spacing: 0.2em;">
+      MASTER YOUR SKILLS
+    </div>
+    <h2 style="font-size: 3.5rem; font-weight: 900; margin-bottom: 1rem; line-height: 1.1;">Select Your Domain</h2>
+    <p style="color: var(--text-muted); font-size: 1.2rem; max-width: 700px; margin: 0 auto; font-weight: 500;">
+      Propel your career with AI-driven interview simulations. Real-time feedback, industry-relevant questions, and data-backed performance tracking.
+    </p>
+  </div>
+
+  <div class="grid-4" style="margin-bottom: 6rem;">
+    {% for name, t in topics.items() %}
+    <a href="/subtopics/{{ name }}" class="card" style="--topic-color: {{ t.color }}; border-bottom: 4px solid {{ t.color }}; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.5rem; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);">
+      <div class="topic-icon-container" style="width: 80px; height: 80px; background: rgba(255,255,255,0.03); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 3rem; margin-bottom: 0.5rem; border: 1px solid rgba(255,255,255,0.05); transition: 0.4s;">
+        {{ t.icon }}
+      </div>
+      <div>
+        <h3 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem; color: #fff;">{{ name }}</h3>
+        <div style="color: {{ t.color }}; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; background: {{ t.color }}20; padding: 4px 12px; border-radius: 100px; display: inline-block;">
+          {{ t.subtopics|length }} Modules
+        </div>
+      </div>
+      
+      <div class="btn btn-secondary btn-full" style="font-size: 0.85rem; padding: 0.6rem;">
+        Get Started →
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+
+  <style>
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .card:hover .topic-icon-container {
+      transform: scale(1.1) rotate(5deg);
+      background: rgba(255,255,255,0.08);
+      box-shadow: 0 0 30px -10px var(--topic-color);
+    }
+  </style>
+</div>
+{% endblock %}

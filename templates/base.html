@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InterviewAI</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+  :root {
+    --bg-dark: #020205;
+    --card-bg: rgba(10, 10, 20, 0.6);
+    --primary: #818CF8;
+    --primary-glow: rgba(129, 140, 248, 0.3);
+    --secondary: #C7D2FE;
+    --accent: #F43F5E;
+    --text-main: #F8FAFC;
+    --text-muted: #94A3B8;
+    --glass-border: rgba(255, 255, 255, 0.05);
+    --glass-blur: blur(20px);
+    --selection: rgba(129, 140, 248, 0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  ::selection { background: var(--selection); color: white; }
+  
+  body { 
+    background: var(--bg-dark); 
+    color: var(--text-main); 
+    font-family: 'Inter', sans-serif; 
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  /* ── Premium Mesh Gradient Background ── */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: 
+      radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.1) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(244, 63, 94, 0.08) 0%, transparent 40%),
+      radial-gradient(circle at 50% 50%, rgba(129, 140, 248, 0.03) 0%, transparent 60%);
+    z-index: -1;
+  }
+
+  /* ── Noise Texture ── */
+  body::after {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3%3Ffilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 1000;
+  }
+
+  h1, h2, h3, .navbar-brand h1 { font-family: 'Outfit', sans-serif; letter-spacing: -0.03em; }
+
+  a, button, .btn, summary { cursor: pointer !important; }
+  a { text-decoration: none; color: inherit; transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+
+  .navbar {
+    background: rgba(2, 2, 5, 0.6); 
+    backdrop-filter: var(--glass-blur);
+    padding: 1.2rem 3rem; 
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--glass-border);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .navbar-brand { display: flex; align-items: center; gap: 1rem; }
+  .navbar-brand span { font-size: 2rem; filter: drop-shadow(0 0 12px var(--primary-glow)); }
+  .navbar-brand h1 { font-size: 1.6rem; font-weight: 900; background: linear-gradient(135deg, #fff, #818CF8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  
+  .navbar-right { display: flex; align-items: center; gap: 1.2rem; }
+  .navbar-tag { 
+    color: var(--primary); 
+    font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em;
+    background: rgba(129, 140, 248, 0.1); padding: 6px 14px; border-radius: 100px; 
+    border: 1px solid rgba(129, 140, 248, 0.2);
+    box-shadow: 0 0 20px rgba(129, 140, 248, 0.05);
+  }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 2rem 2rem 5rem; }
+
+  /* ── Premium Buttons ── */
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.8rem;
+    padding: 0.8rem 1.8rem; border-radius: 14px; border: 1px solid transparent;
+    font-size: 0.95rem; font-weight: 700;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    font-family: 'Outfit', sans-serif;
+    position: relative; overflow: hidden;
+  }
+  .btn:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 15px 30px -10px rgba(0,0,0,0.5); }
+  .btn:active { transform: translateY(0) scale(0.98); }
+
+  .btn-primary { 
+    background: linear-gradient(135deg, #6366F1, #4F46E5); 
+    color: white; 
+    box-shadow: 0 8px 25px -5px rgba(99, 102, 241, 0.5);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .btn-primary:hover { box-shadow: 0 12px 35px -5px rgba(99, 102, 241, 0.6); border-color: rgba(255,255,255,0.3); }
+
+  .btn-secondary { 
+    background: rgba(255, 255, 255, 0.03); 
+    color: var(--text-main); 
+    border: 1px solid var(--glass-border);
+    backdrop-filter: var(--glass-blur);
+  }
+  .btn-secondary:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255,255,255,0.1); }
+
+  .btn-full { width: 100%; text-align: center; justify-content: center; }
+
+  /* ── Glass Cards ── */
+  .card { 
+    background: var(--card-bg); 
+    border: 1px solid var(--glass-border); 
+    border-radius: 24px; 
+    padding: 2.5rem; 
+    backdrop-filter: var(--glass-blur);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+  }
+  .card::after {
+    content: ''; position: absolute; inset: 0; border-radius: 24px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.05), transparent);
+    pointer-events: none;
+  }
+  .card:hover { border-color: rgba(129, 140, 248, 0.4); transform: translateY(-6px); box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.6); }
+
+  .chat-ai {
+    background: rgba(99, 102, 241, 0.03); 
+    border-left: 5px solid var(--primary);
+    border-radius: 20px; padding: 1.8rem; margin-bottom: 1.5rem; line-height: 1.8;
+    border: 1px solid rgba(129, 140, 248, 0.15);
+    font-size: 1.1rem;
+    box-shadow: 0 10px 30px -10px rgba(0,0,0,0.3);
+    animation: slideIn 0.5s ease-out;
+  }
+  @keyframes slideIn { from{opacity:0;transform:translateX(-20px)} to{opacity:1;transform:translateX(0)} }
+
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem; }
+  
+  .progress-bar-bg { background: rgba(255,255,255,0.05); border-radius: 100px; height: 10px; margin: 1rem 0 2rem; overflow: hidden; }
+  .progress-bar-fill { height: 100%; border-radius: 100px; transition: width 0.8s cubic-bezier(0.65, 0, 0.35, 1); background: linear-gradient(90deg, #6366F1, #818CF8, #A855F7); position: relative; }
+  .progress-bar-fill::after {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    animation: shimmer 2s infinite;
+  }
+  @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+
+  .metric { 
+    background: rgba(255, 255, 255, 0.02); 
+    border: 1px solid var(--glass-border); 
+    border-radius: 22px; padding: 1.8rem; text-align: center; 
+    backdrop-filter: var(--glass-blur);
+    transition: transform 0.3s;
+  }
+  .metric:hover { transform: scale(1.05); background: rgba(255, 255, 255, 0.04); }
+  .metric .val { font-size: 2.5rem; font-weight: 900; font-family: 'Outfit', sans-serif; color: var(--primary); text-shadow: 0 0 20px var(--primary-glow); }
+
+  .page-enter { animation: pageEnter 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+  @keyframes pageEnter { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ── Custom Glow Cursor ── */
+  #cursor-glow {
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(129, 140, 248, 0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s;
+    mix-blend-mode: screen;
+  }
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <a href="/" class="navbar-brand">
+    <span>🤖</span>
+    <h1>InterviewAI</h1>
+  </a>
+  <div class="navbar-right">
+    <span class="navbar-tag">v2.0 Premium</span>
+    <span class="navbar-tag">✨ AI Powered</span>
+    {% if session.username %}
+    <span style="color:#9090B0; font-size:0.85rem;">👤 {{ session.username }}</span>
+    <a href="/dashboard" class="btn btn-secondary" style="padding:0.4rem 1rem; font-size:0.82rem;">📊 Dashboard</a>
+    <a href="/logout" class="btn btn-secondary" style="padding:0.4rem 1rem; font-size:0.82rem;">Logout</a>
+    {% else %}
+    <a href="/login" class="btn btn-secondary" style="padding:0.4rem 1rem; font-size:0.82rem;">🔑 Login</a>
+    {% endif %}
+  </div>
+</nav>
+<div class="page-enter">
+{% block content %}{% endblock %}
+</div>
+<div id="cursor-glow"></div>
+<script>
+  const glow = document.getElementById('cursor-glow');
+  document.addEventListener('mousemove', (e) => {
+    glow.style.left = e.clientX + 'px';
+    glow.style.top = e.clientY + 'px';
+  });
+  document.addEventListener('mousedown', () => {
+    glow.style.width = '600px';
+    glow.style.height = '600px';
+  });
+  document.addEventListener('mouseup', () => {
+    glow.style.width = '400px';
+    glow.style.height = '400px';
+  });
+</script>
+</body>
+</html>

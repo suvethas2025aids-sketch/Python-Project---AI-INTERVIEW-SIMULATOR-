@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="empty">
+  <h1>Something went wrong</h1>
+  <p>{{ message }}</p>
+  <div style="margin-top:24px;">
+    <a href="{{ url_for('index') }}" class="btn">Back to Topics</a>
+  </div>
+</div>
+{% endblock %}

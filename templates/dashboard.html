@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container page-enter">
+  <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4rem;">
+    <div>
+      <h2 style="font-size:2.8rem; font-weight:950; color: white; letter-spacing: -0.02em;">Welcome Back, {{ username }}</h2>
+      <p style="color:var(--text-muted); margin-top:0.5rem; font-size: 1.1rem; font-weight: 500;">Monitor your evolution and refine your performance.</p>
+    </div>
+    <div style="display: flex; gap: 1rem;">
+        <a href="/categories" class="btn btn-primary" style="padding: 0.8rem 2.5rem; border-radius: 16px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 3l14 9-14 9V3z"/></svg>
+            New Session
+        </a>
+    </div>
+  </div>
+
+  {% if history %}
+  <!-- Stats Grid -->
+  <div class="grid-3" style="margin-bottom:4rem; gap: 2rem;">
+    <div class="card" style="text-align: center; border-bottom: 4px solid var(--primary);">
+        <div style="font-size: 3.5rem; font-weight: 950; color: var(--primary); font-family: 'Outfit';">{{ history|length }}</div>
+        <div style="font-size: 0.8rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.15em; margin-top: 0.5rem;">Sessions Mastered</div>
+    </div>
+    <div class="card" style="text-align: center; border-bottom: 4px solid #10B981;">
+        <div style="font-size: 3.5rem; font-weight: 950; color: #10B981; font-family: 'Outfit';">{{ (history|sum(attribute='pct') / history|length)|int }}%</div>
+        <div style="font-size: 0.8rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.15em; margin-top: 0.5rem;">Avg Efficiency</div>
+    </div>
+    <div class="card" style="text-align: center; border-bottom: 4px solid #F59E0B;">
+        <div style="font-size: 3.5rem; font-weight: 950; color: #F59E0B; font-family: 'Outfit';">{{ history|selectattr('pct','ge',75)|list|length }}</div>
+        <div style="font-size: 0.8rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.15em; margin-top: 0.5rem;">Peak Performances</div>
+    </div>
+  </div>
+
+  <!-- History Breakdown -->
+  <div style="margin-bottom: 2rem; display: flex; align-items: center; gap: 1rem;">
+    <h3 style="font-size: 1.5rem; font-weight: 900; color: white;">Recent Activity Log</h3>
+    <div style="height: 1px; flex: 1; background: var(--glass-border);"></div>
+  </div>
+
+  <div class="card" style="padding: 0; overflow: hidden; border-radius: 24px;">
+    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+      <thead>
+        <tr style="background: rgba(255,255,255,0.02); border-bottom: 1px solid var(--glass-border);">
+          <th style="padding: 1.5rem; font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em;">Subject Area</th>
+          <th style="padding: 1.5rem; font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em;">Module</th>
+          <th style="padding: 1.5rem; font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em;">Performance</th>
+          <th style="padding: 1.5rem; font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em;">Timestamp</th>
+          <th style="padding: 1.5rem; font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em;">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for h in history %}
+        <tr style="border-bottom: 1px solid var(--glass-border); transition: 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.01)'" onmouseout="this.style.background='transparent'">
+          <td style="padding: 1.2rem 1.5rem;">
+            <div style="font-weight: 700; color: white;">{{ h.subject }}</div>
+            <div style="font-size: 0.7rem; color: var(--text-muted); font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 0.2rem;">{{ h.mode }}</div>
+          </td>
+          <td style="padding: 1.2rem 1.5rem; color: var(--text-muted); font-weight: 600;">{{ h.subtopic }}</td>
+          <td style="padding: 1.2rem 1.5rem;">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <div style="flex: 1; height: 6px; width: 60px; background: rgba(255,255,255,0.05); border-radius: 100px; overflow: hidden;">
+                    <div style="height: 100%; width: {{ h.pct }}%; background: {% if h.pct >= 75 %}#10B981{% elif h.pct >= 50 %}#F59E0B{% else %}#EF4444{% endif %};"></div>
+                </div>
+                <span style="font-weight: 800; color: {% if h.pct >= 75 %}#10B981{% elif h.pct >= 50 %}#F59E0B{% else %}#EF4444{% endif %}; font-size: 0.9rem;">{{ h.pct }}%</span>
+            </div>
+          </td>
+          <td style="padding: 1.2rem 1.5rem; color: var(--text-muted); font-size: 0.85rem; font-weight: 500;">{{ h.created[:10] }}</td>
+          <td style="padding: 1.2rem 1.5rem;">
+            {% if h.subject == 'Logical' %}
+            <a href="/logical" style="color: var(--primary); font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; display: flex; align-items: center; gap: 0.4rem;">
+                Practice
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            {% elif h.subject == 'Behavioural' %}
+            <a href="/behavioural" style="color: var(--primary); font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; display: flex; align-items: center; gap: 0.4rem;">
+                Practice
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            {% else %}
+            <a href="/subtopics/{{ h.subject }}" style="color: var(--primary); font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; display: flex; align-items: center; gap: 0.4rem;">
+                Practice
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="card" style="text-align: center; padding: 6rem 2rem;">
+    <div style="font-size: 5rem; margin-bottom: 2rem; opacity: 0.5;">📊</div>
+    <h3 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 1rem;">No Practice Data Yet</h3>
+    <p style="color: var(--text-muted); max-width: 400px; margin: 0 auto 2.5rem; line-height: 1.6;">Start your first AI-powered interview session to begin tracking your professional growth.</p>
+    <a href="/categories" class="btn btn-primary" style="padding: 1rem 3rem;">Initiate First Session →</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

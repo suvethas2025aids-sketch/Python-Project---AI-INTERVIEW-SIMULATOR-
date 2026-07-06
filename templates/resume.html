@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container" style="max-width:600px; margin:0 auto;">
+  <div style="text-align:center; margin:2rem 0;">
+    <div style="font-size:3rem;">📄</div>
+    <h2 style="font-size:1.8rem; font-weight:800; margin:0.5rem 0;">Resume-Based Interview</h2>
+    <p style="color:#9090B0;">Upload your resume — AI will generate personalized questions based on your skills and experience.</p>
+  </div>
+
+  {% if error %}
+  <div style="background:rgba(255,101,132,0.1); border:1px solid rgba(255,101,132,0.3);
+       color:#FF6584; padding:0.8rem 1rem; border-radius:8px; margin-bottom:1rem;">
+    {{ error }}
+  </div>
+  {% endif %}
+
+  <div style="background:rgba(26,26,46,0.9); border:1px solid rgba(108,99,255,0.2);
+       border-radius:16px; padding:2rem;">
+    <form method="POST" action="/resume" enctype="multipart/form-data">
+      <label style="display:block; font-weight:600; margin-bottom:0.5rem;">Upload Resume (PDF only)</label>
+      <input type="file" name="resume" accept=".pdf" required
+        style="width:100%; background:rgba(18,18,42,0.9); color:#E8E8F0;
+               border:1px solid rgba(255,255,255,0.1); border-radius:10px;
+               padding:0.75rem 1rem; font-size:0.9rem; margin-bottom:1.5rem;">
+
+      <label style="display:block; font-weight:600; margin-bottom:0.5rem;">Job Role (optional)</label>
+      <input type="text" name="role" placeholder="e.g. Python Developer, Data Scientist..."
+        style="width:100%; background:rgba(18,18,42,0.9); color:#E8E8F0;
+               border:1px solid rgba(255,255,255,0.1); border-radius:10px;
+               padding:0.75rem 1rem; font-size:0.9rem; margin-bottom:1.5rem; outline:none;">
+
+      <button type="submit" class="btn btn-primary btn-full" style="padding:0.85rem;">
+        🚀 Generate Questions from Resume
+      </button>
+    </form>
+  </div>
+
+  <div style="margin-top:1rem; text-align:center;">
+    <a href="/categories" class="btn btn-secondary">← Back</a>
+  </div>
+</div>
+{% endblock %}
